@@ -13,6 +13,7 @@ import re
 
 from .data import OpsData
 from .gate import Gate, GateError
+from .langsmith_tracing import traceable
 from .graph import KnowledgeGraph
 from .retrieval import HybridRetriever
 from .semantic import SemanticLayer
@@ -124,6 +125,10 @@ class OpsAgent:
         return {"kind": "metric", "steps": steps}
 
     # -- worker ---------------------------------------------------------------
+    # LangSmith tracing is env-gated (app/langsmith_tracing.py): with no
+    # LANGSMITH_API_KEY set this decorator is a no-op and the run below
+    # behaves exactly as before, offline.
+    @traceable(name="ops_agent_run", run_type="chain")
     def run(self, question):
         tracer = Tracer()
         plan = self.plan(question)

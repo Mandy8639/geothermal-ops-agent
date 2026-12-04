@@ -1,0 +1,22 @@
+name: geothermal_ops
+version: 1.0.0
+config-version: 2
+
+# dbt project for the geothermal-ops-agent Tier A integration.
+# Models the structured ops tables (the same data app/semantic.py reads)
+# and defines the governed semantic layer in dbt's semantic spec.
+# Local adapter: DuckDB. Run from this directory:
+#   dbt build --profiles-dir .
+profile: geothermal_ops
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  geothermal_ops:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,8 @@
+geothermal_ops:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: geothermal.duckdb
+      schema: main
+      threads: 4

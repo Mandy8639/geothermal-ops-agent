@@ -1,0 +1,13 @@
+id,pad_id,type,status,depth_m,spud_date
+GEO-01,PAD-N1,producer,producing,2610,2025-03-14
+GEO-02,PAD-N1,producer,producing,2745,2025-04-02
+GEO-03,PAD-N1,injector,injecting,2490,2025-04-20
+GEO-04,PAD-N1,producer,producing,2830,2025-05-09
+GEO-05,PAD-N2,producer,producing,2680,2025-06-11
+GEO-06,PAD-N2,injector,injecting,2555,2025-06-30
+GEO-07,PAD-N2,producer,producing,2905,2025-07-18
+GEO-08,PAD-N2,monitoring,monitoring,2310,2025-08-05
+GEO-09,PAD-S1,producer,drilling,1420,2026-10-27
+GEO-10,PAD-S1,injector,completed,2475,2026-08-19
+GEO-11,PAD-S1,producer,shut-in,2715,2026-05-22
+GEO-12,PAD-S1,monitoring,monitoring,2280,2026-09-14

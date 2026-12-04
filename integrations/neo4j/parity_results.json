@@ -1,0 +1,14 @@
+{
+  "entities_checked": 60,
+  "neighbourhood_parity": "60/60",
+  "subgraph_depth2_parity": "60/60",
+  "neo4j_stats": {
+    "nodes": 60,
+    "edges": 98
+  },
+  "in_process_stats": {
+    "nodes": 60,
+    "edges": 98
+  },
+  "mismatches": []
+}

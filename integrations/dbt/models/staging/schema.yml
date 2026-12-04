@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_wells
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_events
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_pads
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null

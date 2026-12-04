@@ -1,0 +1,13 @@
+id,kind,severity,status,entity_id,opened,summary
+EVT-001,flow_decline,high,open,GEO-04,2026-11-19,GEO-04 production flow has declined steadily over two weeks; ESP pump EQ-ESP4 suspected of scale-related wear.
+EVT-002,pressure_rise,medium,open,GEO-07,2026-11-24,GEO-07 wellhead pressure trending upward; possible near-wellbore skin buildup.
+EVT-003,fiber_break,high,acknowledged,EQ-DAS1,2026-11-12,Fiber-optic DAS channel lost on PAD-N1 monitoring leg; distributed temperature data unavailable for GEO-02.
+EVT-004,scale_buildup,medium,open,EQ-SEP1,2026-11-26,Calcite scale accumulation detected in Separator 1 inlet; differential pressure rising.
+EVT-005,microseismic,low,resolved,PAD-S1,2026-10-29,M1.4 microseismic event recorded during GEO-09 drilling; within traffic-light protocol green threshold.
+EVT-006,pump_vibration,medium,acknowledged,EQ-ESP7,2026-11-21,ESP pump on GEO-07 showing elevated vibration signature at high load.
+EVT-007,valve_leak,critical,open,EQ-VLV3,2026-11-28,Injection control valve on GEO-03 leaking at the stem packing; injection rate curtailed pending repair.
+EVT-008,casing_pressure,high,open,GEO-09,2026-11-30,Annulus pressure above expected range during GEO-09 drilling; well-control review under way with BOP stack EQ-BOP1.
+EVT-009,temp_excursion,low,resolved,GEO-11,2026-09-16,GEO-11 downhole temperature excursion during shut-in thermal recovery test; returned to baseline.
+EVT-010,turbine_vibration,medium,open,AST-TURB1,2026-11-25,Binary Turbine Unit 1 vibration above alert band at full load; monitor EQ-TRB1 tracking.
+EVT-011,tracer_breakthrough,low,acknowledged,GEO-03,2026-11-08,"Tracer injected at GEO-03 detected early at GEO-01, indicating a fast inter-well flow path."
+EVT-012,wellhead_corrosion,medium,open,EQ-WH4,2026-11-27,Corrosion coupon at GEO-04 wellhead assembly shows accelerated rate; inspection scheduled.

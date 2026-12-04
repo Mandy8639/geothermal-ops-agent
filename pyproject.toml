@@ -6,6 +6,9 @@ requires-python = ">=3.10"
 
 [project.optional-dependencies]
 dev = ["pytest"]
+# Tier A integrations (all optional; the default runtime stays stdlib-only).
+# dbt is installed separately: pip install dbt-duckdb
+integrations = ["neo4j", "langsmith"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,55 @@
+metrics:
+  - name: well_count
+    description: "Count of wells, groupable by pad, type or status."
+    type: simple
+    label: Well count
+    type_params:
+      measure: measure_well_count
+
+  - name: active_well_count
+    description: "Wells currently producing, injecting or monitoring."
+    type: simple
+    label: Active well count
+    type_params:
+      measure: measure_well_count
+    filter: |
+      {{ Dimension('wells__status') }} IN ('producing', 'injecting', 'monitoring')
+
+  - name: total_flow_rate
+    description: "Sum of the latest historian flow rate per well."
+    type: simple
+    label: Total flow rate
+    type_params:
+      measure: measure_total_flow_rate
+
+  - name: mean_downhole_temp
+    description: "Mean downhole temperature over the historian window."
+    type: simple
+    label: Mean downhole temperature
+    type_params:
+      measure: measure_avg_downhole_temp
+
+  - name: flow_decline_pct
+    description: "Percent change in flow per well: mean of first 3 historian days vs last 3 days. Expose grouped by well."
+    type: simple
+    label: Flow decline percent
+    type_params:
+      measure: measure_flow_decline_pct
+
+  - name: open_event_count
+    description: "Events with status open or acknowledged."
+    type: simple
+    label: Open event count
+    type_params:
+      measure: measure_event_count
+    filter: |
+      {{ Dimension('events__status') }} IN ('open', 'acknowledged')
+
+  - name: equipment_issue_count
+    description: "Open or acknowledged events whose primary entity is a piece of equipment."
+    type: simple
+    label: Equipment issue count
+    type_params:
+      measure: measure_event_count
+    filter: |
+      {{ Dimension('events__status') }} IN ('open', 'acknowledged') AND {{ Dimension('events__entity_kind') }} = 'equipment'

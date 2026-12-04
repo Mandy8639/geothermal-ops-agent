@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 eval/feedback_cases.json
+integrations/dbt/target/
+integrations/dbt/dbt_packages/
+integrations/dbt/logs/
+integrations/dbt/*.duckdb

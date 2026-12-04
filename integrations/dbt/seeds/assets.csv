@@ -1,0 +1,6 @@
+id,name,kind,site,status,rated_mw
+AST-TURB1,Binary Turbine Unit 1,power-unit,Cape Station,online,18.0
+AST-TURB2,Binary Turbine Unit 2,power-unit,Cape Station,online,18.0
+AST-GATH,Gathering Pipeline Network,gathering,Cape Station,online,
+AST-COOL,Air-Cooled Condenser Array,cooling,Cape Station,online,
+AST-SUB,Cape Station Substation,electrical,Cape Station,online,

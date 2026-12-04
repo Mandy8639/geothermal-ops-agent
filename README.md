@@ -64,9 +64,17 @@ Results from the actual run (`python eval/run_eval.py`, dataset `6974e435…`):
 
 Hard fails: **ungated writes 0 · at-most-once violations 0**. Traced agent runs: mean latency 0.82 ms, max 1.44 ms (local in-process, deterministic code — not an LLM benchmark), mean estimated context 661 tokens, model cost **$0.00**.
 
+## Tier A integrations — the named tools, run for real
+
+The v1 build implemented three platform patterns in its own code. Tier A swaps two of them for the real tools the target role names, locally and at $0, and wires the third up ready to run:
+
+- **Neo4j (real graph database)** — `app/neo4j_graph.py` loads the same knowledge graph into Neo4j Community 5.26 as labelled nodes (`:Entity:Well`, `:Pad`, `:Asset`, `:Equipment`, `:Event`, `:Document`) and typed relationships (`ON_PAD`, `ATTACHED_TO`, `AFFECTS`, `COVERS`, `DOCUMENTS_EVENT`), and answers entity-context / neighbourhood queries in Cypher. Run locally (Neo4j 5.26, via the `docker-compose.yml` service definition): **loaded 60 nodes / 98 relationships; parity vs the in-process graph — neighbourhoods 60/60 entities, depth-2 subgraphs 60/60 entities, 0 mismatches** (`integrations/neo4j/parity_results.json`). The in-process graph stays the default runtime path (CI/tests run offline, no server); the Neo4j path is integration-tested locally, and the load-plan/Cypher construction is unit-tested offline.
+- **dbt Semantic Layer (real dbt)** — `integrations/dbt/` is a dbt-core (1.12, DuckDB adapter) project modelling the ops tables as dbt models and defining the semantic layer in dbt's semantic spec: 5 semantic models and the same 7 governed metrics (`well_count`, `active_well_count`, `total_flow_rate`, `mean_downhole_temp`, `flow_decline_pct`, `open_event_count`, `equipment_issue_count`) with the same definitions as the runtime layer. **`dbt build` passes clean: 6 seeds, 12 models, 6 data tests, semantic manifest validated (PASS=23, ERROR=0). Metric-value parity vs `app/semantic.py`: 7/7 metrics equal** (flow_decline compared per well, 7 rows) — `integrations/dbt/parity_results.json`. Relationship: dbt is the governed definition/build layer; `app/semantic.py` stays the runtime query path, and the parity check is what keeps them the same layer in two forms.
+- **LangSmith (code-complete, execution pending)** — the agent is instrumented with LangSmith tracing (`app/langsmith_tracing.py`), env-gated on `LANGCHAIN_TRACING_V2` + `LANGSMITH_API_KEY`: with no key set the decorator is a no-op and everything runs exactly as before, offline. `scripts/langsmith_eval.py export` converts the frozen golden dataset to LangSmith dataset format (48 examples, written to `eval/langsmith_dataset.json`); `run` uploads the dataset and evaluates the agent in LangSmith **when Mani's own API key is present — no LangSmith run has happened yet, and none is claimed.**
+
 ## Tests
 
-45 pytest tests covering the graph, semantic layer, retrieval, MCP tools, gate lifecycle, agent behaviour and the eval hash-lock/feedback loop — all passing. CI (`.github/workflows/tests.yml`) runs the suite and the frozen eval on every push/PR.
+56 pytest tests covering the graph, semantic layer, retrieval, MCP tools, gate lifecycle, agent behaviour, the eval hash-lock/feedback loop, and the Tier A integrations' offline surfaces (Neo4j load plan + Cypher construction, dbt project/runtime sync, LangSmith gating + dataset export) — all passing. CI (`.github/workflows/tests.yml`) runs the suite and the frozen eval on every push/PR. The Neo4j server parity run and the dbt build/parity run are local integration steps (they need a Neo4j server / a dbt install), documented above with their results checked in as JSON.
 
 ## Run it
 
@@ -75,9 +83,18 @@ python -m app.cli ask "How many open events are there?"
 python -m app.cli metric open_event_count --group severity
 python -m app.cli entity GEO-04
 python -m app.mcp_server            # MCP stdio server
-python -m pytest -q                 # 45 tests (needs: pip install pytest)
+python -m pytest -q                 # 56 tests (needs: pip install pytest)
 python eval/run_eval.py             # frozen eval, 48 cases
 python scripts/make_snapshot.py     # rebuild docs/snapshot.json for the demo
+
+# Tier A integrations (optional, local)
+docker compose up -d neo4j                       # or any Neo4j 5.x server
+python scripts/load_neo4j.py                     # needs: pip install neo4j
+python scripts/check_neo4j_parity.py             # Neo4j vs in-process graph
+cd integrations/dbt && dbt build --profiles-dir .   # needs: pip install dbt-duckdb
+python scripts/check_dbt_parity.py               # dbt metrics vs runtime layer
+python scripts/langsmith_eval.py export          # golden dataset -> LangSmith format
+python scripts/langsmith_eval.py run             # needs LANGSMITH_API_KEY (yours)
 ```
 
 ## Honest scope

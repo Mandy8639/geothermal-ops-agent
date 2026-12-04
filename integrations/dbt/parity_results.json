@@ -1,0 +1,42 @@
+{
+  "metrics_checked": 7,
+  "metrics_at_parity": 7,
+  "per_metric": {
+    "well_count": {
+      "runtime_rows": 1,
+      "dbt_rows": 1,
+      "parity": true
+    },
+    "active_well_count": {
+      "runtime_rows": 1,
+      "dbt_rows": 1,
+      "parity": true
+    },
+    "total_flow_rate": {
+      "runtime_rows": 1,
+      "dbt_rows": 1,
+      "parity": true
+    },
+    "mean_downhole_temp": {
+      "runtime_rows": 1,
+      "dbt_rows": 1,
+      "parity": true
+    },
+    "flow_decline_pct": {
+      "runtime_rows": 7,
+      "dbt_rows": 7,
+      "parity": true
+    },
+    "open_event_count": {
+      "runtime_rows": 1,
+      "dbt_rows": 1,
+      "parity": true
+    },
+    "equipment_issue_count": {
+      "runtime_rows": 1,
+      "dbt_rows": 1,
+      "parity": true
+    }
+  },
+  "mismatches": []
+}

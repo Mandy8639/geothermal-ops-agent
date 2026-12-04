@@ -1,0 +1,13 @@
+id,name,kind,attached_to
+EQ-RIG1,Top-Drive Drilling Rig 1,drilling-rig,GEO-09
+EQ-BOP1,Blowout Preventer Stack 1,well-control,GEO-09
+EQ-ESP1,Downhole ESP Pump GEO-01,pump,GEO-01
+EQ-ESP4,Downhole ESP Pump GEO-04,pump,GEO-04
+EQ-ESP7,Downhole ESP Pump GEO-07,pump,GEO-07
+EQ-DAS1,Fiber-Optic DAS Interrogator 1,sensing,PAD-N1
+EQ-DAS2,Fiber-Optic DAS Interrogator 2,sensing,PAD-N2
+EQ-SEP1,Two-Phase Separator 1,separator,AST-GATH
+EQ-VLV3,Injection Control Valve GEO-03,valve,GEO-03
+EQ-GEO1,Microseismic Geophone Array,sensing,PAD-S1
+EQ-WH4,Wellhead Assembly GEO-04,wellhead,GEO-04
+EQ-TRB1,Turbine Vibration Monitor,sensing,AST-TURB1

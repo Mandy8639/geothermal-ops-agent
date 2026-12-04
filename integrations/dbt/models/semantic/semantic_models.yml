@@ -1,0 +1,133 @@
+semantic_models:
+  - name: wells
+    description: "Wells in the synthetic geothermal field."
+    model: ref('stg_wells')
+    defaults:
+      agg_time_dimension: spud_date
+    entities:
+      - name: well
+        type: primary
+        expr: id
+    measures:
+      - name: measure_well_count
+        description: "Count of wells."
+        agg: count
+        expr: id
+    dimensions:
+      - name: pad
+        type: categorical
+        expr: pad_id
+      - name: well_type
+        type: categorical
+        expr: type
+      - name: status
+        type: categorical
+        expr: status
+      - name: spud_date
+        type: time
+        expr: spud_date
+        type_params:
+          time_granularity: day
+
+  - name: historian
+    description: "Downhole historian readings (time series) per well."
+    model: ref('stg_historian')
+    primary_entity: well
+    defaults:
+      agg_time_dimension: metric_date
+    entities:
+      - name: well
+        type: foreign
+        expr: well_id
+    measures:
+      - name: measure_avg_downhole_temp
+        description: "Mean downhole temperature over the historian window."
+        agg: average
+        expr: downhole_temp_c
+    dimensions:
+      - name: metric_date
+        type: time
+        expr: date
+        type_params:
+          time_granularity: day
+
+  - name: historian_latest
+    description: "Latest historian reading per well, with pad and type."
+    model: ref('historian_latest')
+    defaults:
+      agg_time_dimension: latest_date
+    entities:
+      - name: well
+        type: primary
+        expr: well_id
+    measures:
+      - name: measure_total_flow_rate
+        description: "Sum of the latest historian flow rate per well."
+        agg: sum
+        expr: flow_rate_kg_s
+    dimensions:
+      - name: latest_pad
+        type: categorical
+        expr: pad_id
+      - name: latest_well_type
+        type: categorical
+        expr: well_type
+      - name: latest_date
+        type: time
+        expr: date
+        type_params:
+          time_granularity: day
+
+  - name: events
+    description: "Operational events enriched with affected-entity kind and pad."
+    model: ref('events_enriched')
+    defaults:
+      agg_time_dimension: opened_date
+    entities:
+      - name: event
+        type: primary
+        expr: id
+    measures:
+      - name: measure_event_count
+        description: "Count of events."
+        agg: count
+        expr: id
+    dimensions:
+      - name: severity
+        type: categorical
+        expr: severity
+      - name: status
+        type: categorical
+        expr: status
+      - name: entity_kind
+        type: categorical
+        expr: entity_kind
+      - name: pad
+        type: categorical
+        expr: pad_id
+      - name: opened_date
+        type: time
+        expr: opened
+        type_params:
+          time_granularity: day
+
+  - name: flow_decline
+    description: "Per-well flow decline percent (first-3-days vs last-3-days mean flow)."
+    model: ref('flow_decline')
+    defaults:
+      agg_time_dimension: window_end
+    entities:
+      - name: well
+        type: primary
+        expr: well_id
+    measures:
+      - name: measure_flow_decline_pct
+        description: "Flow decline percent for a well (expose grouped by well)."
+        agg: max
+        expr: flow_decline_pct
+    dimensions:
+      - name: window_end
+        type: time
+        expr: window_end_date
+        type_params:
+          time_granularity: day
