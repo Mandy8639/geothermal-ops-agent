@@ -6,3 +6,4 @@ integrations/dbt/target/
 integrations/dbt/dbt_packages/
 integrations/dbt/logs/
 integrations/dbt/*.duckdb
+integrations/dbt/.user.yml
