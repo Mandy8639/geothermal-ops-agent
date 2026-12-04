@@ -1,0 +1,11 @@
+[project]
+name = "geothermal-ops-agent"
+version = "0.1.0"
+description = "Agentic workflow for geothermal field operations: knowledge graph + semantic layer + hybrid retrieval + gated planner-worker agent + MCP data access. Synthetic data, stdlib only."
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

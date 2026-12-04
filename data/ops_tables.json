@@ -1,0 +1,1132 @@
+{
+  "pads": [
+    {
+      "id": "PAD-N1",
+      "name": "Cape North Pad 1",
+      "site": "Cape Station",
+      "phase": "Phase I"
+    },
+    {
+      "id": "PAD-N2",
+      "name": "Cape North Pad 2",
+      "site": "Cape Station",
+      "phase": "Phase I"
+    },
+    {
+      "id": "PAD-S1",
+      "name": "Cape South Pad 1",
+      "site": "Cape Station",
+      "phase": "Phase II"
+    }
+  ],
+  "wells": [
+    {
+      "id": "GEO-01",
+      "pad_id": "PAD-N1",
+      "type": "producer",
+      "status": "producing",
+      "depth_m": 2610,
+      "spud_date": "2025-03-14"
+    },
+    {
+      "id": "GEO-02",
+      "pad_id": "PAD-N1",
+      "type": "producer",
+      "status": "producing",
+      "depth_m": 2745,
+      "spud_date": "2025-04-02"
+    },
+    {
+      "id": "GEO-03",
+      "pad_id": "PAD-N1",
+      "type": "injector",
+      "status": "injecting",
+      "depth_m": 2490,
+      "spud_date": "2025-04-20"
+    },
+    {
+      "id": "GEO-04",
+      "pad_id": "PAD-N1",
+      "type": "producer",
+      "status": "producing",
+      "depth_m": 2830,
+      "spud_date": "2025-05-09"
+    },
+    {
+      "id": "GEO-05",
+      "pad_id": "PAD-N2",
+      "type": "producer",
+      "status": "producing",
+      "depth_m": 2680,
+      "spud_date": "2025-06-11"
+    },
+    {
+      "id": "GEO-06",
+      "pad_id": "PAD-N2",
+      "type": "injector",
+      "status": "injecting",
+      "depth_m": 2555,
+      "spud_date": "2025-06-30"
+    },
+    {
+      "id": "GEO-07",
+      "pad_id": "PAD-N2",
+      "type": "producer",
+      "status": "producing",
+      "depth_m": 2905,
+      "spud_date": "2025-07-18"
+    },
+    {
+      "id": "GEO-08",
+      "pad_id": "PAD-N2",
+      "type": "monitoring",
+      "status": "monitoring",
+      "depth_m": 2310,
+      "spud_date": "2025-08-05"
+    },
+    {
+      "id": "GEO-09",
+      "pad_id": "PAD-S1",
+      "type": "producer",
+      "status": "drilling",
+      "depth_m": 1420,
+      "spud_date": "2026-10-27"
+    },
+    {
+      "id": "GEO-10",
+      "pad_id": "PAD-S1",
+      "type": "injector",
+      "status": "completed",
+      "depth_m": 2475,
+      "spud_date": "2026-08-19"
+    },
+    {
+      "id": "GEO-11",
+      "pad_id": "PAD-S1",
+      "type": "producer",
+      "status": "shut-in",
+      "depth_m": 2715,
+      "spud_date": "2026-05-22"
+    },
+    {
+      "id": "GEO-12",
+      "pad_id": "PAD-S1",
+      "type": "monitoring",
+      "status": "monitoring",
+      "depth_m": 2280,
+      "spud_date": "2026-09-14"
+    }
+  ],
+  "assets": [
+    {
+      "id": "AST-TURB1",
+      "name": "Binary Turbine Unit 1",
+      "kind": "power-unit",
+      "site": "Cape Station",
+      "status": "online",
+      "rated_mw": 18.0
+    },
+    {
+      "id": "AST-TURB2",
+      "name": "Binary Turbine Unit 2",
+      "kind": "power-unit",
+      "site": "Cape Station",
+      "status": "online",
+      "rated_mw": 18.0
+    },
+    {
+      "id": "AST-GATH",
+      "name": "Gathering Pipeline Network",
+      "kind": "gathering",
+      "site": "Cape Station",
+      "status": "online",
+      "rated_mw": null
+    },
+    {
+      "id": "AST-COOL",
+      "name": "Air-Cooled Condenser Array",
+      "kind": "cooling",
+      "site": "Cape Station",
+      "status": "online",
+      "rated_mw": null
+    },
+    {
+      "id": "AST-SUB",
+      "name": "Cape Station Substation",
+      "kind": "electrical",
+      "site": "Cape Station",
+      "status": "online",
+      "rated_mw": null
+    }
+  ],
+  "equipment": [
+    {
+      "id": "EQ-RIG1",
+      "name": "Top-Drive Drilling Rig 1",
+      "kind": "drilling-rig",
+      "attached_to": "GEO-09"
+    },
+    {
+      "id": "EQ-BOP1",
+      "name": "Blowout Preventer Stack 1",
+      "kind": "well-control",
+      "attached_to": "GEO-09"
+    },
+    {
+      "id": "EQ-ESP1",
+      "name": "Downhole ESP Pump GEO-01",
+      "kind": "pump",
+      "attached_to": "GEO-01"
+    },
+    {
+      "id": "EQ-ESP4",
+      "name": "Downhole ESP Pump GEO-04",
+      "kind": "pump",
+      "attached_to": "GEO-04"
+    },
+    {
+      "id": "EQ-ESP7",
+      "name": "Downhole ESP Pump GEO-07",
+      "kind": "pump",
+      "attached_to": "GEO-07"
+    },
+    {
+      "id": "EQ-DAS1",
+      "name": "Fiber-Optic DAS Interrogator 1",
+      "kind": "sensing",
+      "attached_to": "PAD-N1"
+    },
+    {
+      "id": "EQ-DAS2",
+      "name": "Fiber-Optic DAS Interrogator 2",
+      "kind": "sensing",
+      "attached_to": "PAD-N2"
+    },
+    {
+      "id": "EQ-SEP1",
+      "name": "Two-Phase Separator 1",
+      "kind": "separator",
+      "attached_to": "AST-GATH"
+    },
+    {
+      "id": "EQ-VLV3",
+      "name": "Injection Control Valve GEO-03",
+      "kind": "valve",
+      "attached_to": "GEO-03"
+    },
+    {
+      "id": "EQ-GEO1",
+      "name": "Microseismic Geophone Array",
+      "kind": "sensing",
+      "attached_to": "PAD-S1"
+    },
+    {
+      "id": "EQ-WH4",
+      "name": "Wellhead Assembly GEO-04",
+      "kind": "wellhead",
+      "attached_to": "GEO-04"
+    },
+    {
+      "id": "EQ-TRB1",
+      "name": "Turbine Vibration Monitor",
+      "kind": "sensing",
+      "attached_to": "AST-TURB1"
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-001",
+      "kind": "flow_decline",
+      "severity": "high",
+      "status": "open",
+      "entity_id": "GEO-04",
+      "opened": "2026-11-19",
+      "summary": "GEO-04 production flow has declined steadily over two weeks; ESP pump EQ-ESP4 suspected of scale-related wear."
+    },
+    {
+      "id": "EVT-002",
+      "kind": "pressure_rise",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "GEO-07",
+      "opened": "2026-11-24",
+      "summary": "GEO-07 wellhead pressure trending upward; possible near-wellbore skin buildup."
+    },
+    {
+      "id": "EVT-003",
+      "kind": "fiber_break",
+      "severity": "high",
+      "status": "acknowledged",
+      "entity_id": "EQ-DAS1",
+      "opened": "2026-11-12",
+      "summary": "Fiber-optic DAS channel lost on PAD-N1 monitoring leg; distributed temperature data unavailable for GEO-02."
+    },
+    {
+      "id": "EVT-004",
+      "kind": "scale_buildup",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "EQ-SEP1",
+      "opened": "2026-11-26",
+      "summary": "Calcite scale accumulation detected in Separator 1 inlet; differential pressure rising."
+    },
+    {
+      "id": "EVT-005",
+      "kind": "microseismic",
+      "severity": "low",
+      "status": "resolved",
+      "entity_id": "PAD-S1",
+      "opened": "2026-10-29",
+      "summary": "M1.4 microseismic event recorded during GEO-09 drilling; within traffic-light protocol green threshold."
+    },
+    {
+      "id": "EVT-006",
+      "kind": "pump_vibration",
+      "severity": "medium",
+      "status": "acknowledged",
+      "entity_id": "EQ-ESP7",
+      "opened": "2026-11-21",
+      "summary": "ESP pump on GEO-07 showing elevated vibration signature at high load."
+    },
+    {
+      "id": "EVT-007",
+      "kind": "valve_leak",
+      "severity": "critical",
+      "status": "open",
+      "entity_id": "EQ-VLV3",
+      "opened": "2026-11-28",
+      "summary": "Injection control valve on GEO-03 leaking at the stem packing; injection rate curtailed pending repair."
+    },
+    {
+      "id": "EVT-008",
+      "kind": "casing_pressure",
+      "severity": "high",
+      "status": "open",
+      "entity_id": "GEO-09",
+      "opened": "2026-11-30",
+      "summary": "Annulus pressure above expected range during GEO-09 drilling; well-control review under way with BOP stack EQ-BOP1."
+    },
+    {
+      "id": "EVT-009",
+      "kind": "temp_excursion",
+      "severity": "low",
+      "status": "resolved",
+      "entity_id": "GEO-11",
+      "opened": "2026-09-16",
+      "summary": "GEO-11 downhole temperature excursion during shut-in thermal recovery test; returned to baseline."
+    },
+    {
+      "id": "EVT-010",
+      "kind": "turbine_vibration",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "AST-TURB1",
+      "opened": "2026-11-25",
+      "summary": "Binary Turbine Unit 1 vibration above alert band at full load; monitor EQ-TRB1 tracking."
+    },
+    {
+      "id": "EVT-011",
+      "kind": "tracer_breakthrough",
+      "severity": "low",
+      "status": "acknowledged",
+      "entity_id": "GEO-03",
+      "opened": "2026-11-08",
+      "summary": "Tracer injected at GEO-03 detected early at GEO-01, indicating a fast inter-well flow path."
+    },
+    {
+      "id": "EVT-012",
+      "kind": "wellhead_corrosion",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "EQ-WH4",
+      "opened": "2026-11-27",
+      "summary": "Corrosion coupon at GEO-04 wellhead assembly shows accelerated rate; inspection scheduled."
+    }
+  ],
+  "historian": [
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-18",
+      "downhole_temp_c": 237.78,
+      "wellhead_pressure_bar": 40.97,
+      "flow_rate_kg_s": 37.89
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-19",
+      "downhole_temp_c": 238.51,
+      "wellhead_pressure_bar": 41.07,
+      "flow_rate_kg_s": 38.23
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-20",
+      "downhole_temp_c": 238.9,
+      "wellhead_pressure_bar": 41.12,
+      "flow_rate_kg_s": 38.4
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-21",
+      "downhole_temp_c": 238.68,
+      "wellhead_pressure_bar": 41.08,
+      "flow_rate_kg_s": 38.27
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-22",
+      "downhole_temp_c": 238.06,
+      "wellhead_pressure_bar": 40.98,
+      "flow_rate_kg_s": 37.93
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-23",
+      "downhole_temp_c": 237.55,
+      "wellhead_pressure_bar": 40.89,
+      "flow_rate_kg_s": 37.65
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-24",
+      "downhole_temp_c": 237.56,
+      "wellhead_pressure_bar": 40.89,
+      "flow_rate_kg_s": 37.63
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-25",
+      "downhole_temp_c": 238.14,
+      "wellhead_pressure_bar": 40.97,
+      "flow_rate_kg_s": 37.89
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-26",
+      "downhole_temp_c": 238.87,
+      "wellhead_pressure_bar": 41.07,
+      "flow_rate_kg_s": 38.24
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-27",
+      "downhole_temp_c": 239.25,
+      "wellhead_pressure_bar": 41.12,
+      "flow_rate_kg_s": 38.4
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-28",
+      "downhole_temp_c": 239.02,
+      "wellhead_pressure_bar": 41.08,
+      "flow_rate_kg_s": 38.26
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-29",
+      "downhole_temp_c": 238.4,
+      "wellhead_pressure_bar": 40.98,
+      "flow_rate_kg_s": 37.92
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-11-30",
+      "downhole_temp_c": 237.89,
+      "wellhead_pressure_bar": 40.89,
+      "flow_rate_kg_s": 37.64
+    },
+    {
+      "well_id": "GEO-01",
+      "date": "2026-12-01",
+      "downhole_temp_c": 237.92,
+      "wellhead_pressure_bar": 40.89,
+      "flow_rate_kg_s": 37.63
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-18",
+      "downhole_temp_c": 240.78,
+      "wellhead_pressure_bar": 42.47,
+      "flow_rate_kg_s": 34.89
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-19",
+      "downhole_temp_c": 241.51,
+      "wellhead_pressure_bar": 42.57,
+      "flow_rate_kg_s": 35.28
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-20",
+      "downhole_temp_c": 241.9,
+      "wellhead_pressure_bar": 42.62,
+      "flow_rate_kg_s": 35.5
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-21",
+      "downhole_temp_c": 241.68,
+      "wellhead_pressure_bar": 42.58,
+      "flow_rate_kg_s": 35.42
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-22",
+      "downhole_temp_c": 241.06,
+      "wellhead_pressure_bar": 42.48,
+      "flow_rate_kg_s": 35.13
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-23",
+      "downhole_temp_c": 240.55,
+      "wellhead_pressure_bar": 42.39,
+      "flow_rate_kg_s": 34.9
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-24",
+      "downhole_temp_c": 240.56,
+      "wellhead_pressure_bar": 42.39,
+      "flow_rate_kg_s": 34.93
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-25",
+      "downhole_temp_c": 241.14,
+      "wellhead_pressure_bar": 42.47,
+      "flow_rate_kg_s": 35.24
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-26",
+      "downhole_temp_c": 241.87,
+      "wellhead_pressure_bar": 42.57,
+      "flow_rate_kg_s": 35.64
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-27",
+      "downhole_temp_c": 242.25,
+      "wellhead_pressure_bar": 42.62,
+      "flow_rate_kg_s": 35.85
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-28",
+      "downhole_temp_c": 242.02,
+      "wellhead_pressure_bar": 42.58,
+      "flow_rate_kg_s": 35.76
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-29",
+      "downhole_temp_c": 241.4,
+      "wellhead_pressure_bar": 42.48,
+      "flow_rate_kg_s": 35.47
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-11-30",
+      "downhole_temp_c": 240.89,
+      "wellhead_pressure_bar": 42.39,
+      "flow_rate_kg_s": 35.24
+    },
+    {
+      "well_id": "GEO-02",
+      "date": "2026-12-01",
+      "downhole_temp_c": 240.92,
+      "wellhead_pressure_bar": 42.39,
+      "flow_rate_kg_s": 35.28
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-18",
+      "downhole_temp_c": 204.78,
+      "wellhead_pressure_bar": 67.97,
+      "flow_rate_kg_s": 43.89
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-19",
+      "downhole_temp_c": 205.51,
+      "wellhead_pressure_bar": 68.17,
+      "flow_rate_kg_s": 44.23
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-20",
+      "downhole_temp_c": 205.9,
+      "wellhead_pressure_bar": 68.32,
+      "flow_rate_kg_s": 44.4
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-21",
+      "downhole_temp_c": 205.68,
+      "wellhead_pressure_bar": 68.38,
+      "flow_rate_kg_s": 44.27
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-22",
+      "downhole_temp_c": 205.06,
+      "wellhead_pressure_bar": 68.38,
+      "flow_rate_kg_s": 43.93
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-23",
+      "downhole_temp_c": 204.55,
+      "wellhead_pressure_bar": 68.39,
+      "flow_rate_kg_s": 43.65
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-24",
+      "downhole_temp_c": 204.56,
+      "wellhead_pressure_bar": 68.49,
+      "flow_rate_kg_s": 43.63
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-25",
+      "downhole_temp_c": 205.14,
+      "wellhead_pressure_bar": 68.67,
+      "flow_rate_kg_s": 43.89
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-26",
+      "downhole_temp_c": 205.87,
+      "wellhead_pressure_bar": 68.87,
+      "flow_rate_kg_s": 44.24
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-27",
+      "downhole_temp_c": 206.25,
+      "wellhead_pressure_bar": 69.02,
+      "flow_rate_kg_s": 44.4
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-28",
+      "downhole_temp_c": 206.02,
+      "wellhead_pressure_bar": 69.08,
+      "flow_rate_kg_s": 44.26
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-29",
+      "downhole_temp_c": 205.4,
+      "wellhead_pressure_bar": 69.08,
+      "flow_rate_kg_s": 43.92
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-11-30",
+      "downhole_temp_c": 204.89,
+      "wellhead_pressure_bar": 69.09,
+      "flow_rate_kg_s": 43.64
+    },
+    {
+      "well_id": "GEO-03",
+      "date": "2026-12-01",
+      "downhole_temp_c": 204.92,
+      "wellhead_pressure_bar": 69.19,
+      "flow_rate_kg_s": 43.63
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-18",
+      "downhole_temp_c": 243.78,
+      "wellhead_pressure_bar": 42.97,
+      "flow_rate_kg_s": 39.89
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-19",
+      "downhole_temp_c": 244.51,
+      "wellhead_pressure_bar": 43.12,
+      "flow_rate_kg_s": 39.68
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-20",
+      "downhole_temp_c": 244.9,
+      "wellhead_pressure_bar": 43.22,
+      "flow_rate_kg_s": 39.3
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-21",
+      "downhole_temp_c": 244.68,
+      "wellhead_pressure_bar": 43.23,
+      "flow_rate_kg_s": 38.62
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-22",
+      "downhole_temp_c": 244.06,
+      "wellhead_pressure_bar": 43.18,
+      "flow_rate_kg_s": 37.73
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-23",
+      "downhole_temp_c": 243.55,
+      "wellhead_pressure_bar": 43.14,
+      "flow_rate_kg_s": 36.9
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-24",
+      "downhole_temp_c": 243.56,
+      "wellhead_pressure_bar": 43.19,
+      "flow_rate_kg_s": 36.33
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-25",
+      "downhole_temp_c": 244.14,
+      "wellhead_pressure_bar": 43.32,
+      "flow_rate_kg_s": 36.04
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-26",
+      "downhole_temp_c": 244.87,
+      "wellhead_pressure_bar": 43.47,
+      "flow_rate_kg_s": 35.84
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-27",
+      "downhole_temp_c": 245.25,
+      "wellhead_pressure_bar": 43.57,
+      "flow_rate_kg_s": 35.45
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-28",
+      "downhole_temp_c": 245.02,
+      "wellhead_pressure_bar": 43.58,
+      "flow_rate_kg_s": 34.76
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-29",
+      "downhole_temp_c": 244.4,
+      "wellhead_pressure_bar": 43.53,
+      "flow_rate_kg_s": 33.87
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-11-30",
+      "downhole_temp_c": 243.89,
+      "wellhead_pressure_bar": 43.49,
+      "flow_rate_kg_s": 33.04
+    },
+    {
+      "well_id": "GEO-04",
+      "date": "2026-12-01",
+      "downhole_temp_c": 243.92,
+      "wellhead_pressure_bar": 43.54,
+      "flow_rate_kg_s": 32.48
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-18",
+      "downhole_temp_c": 235.78,
+      "wellhead_pressure_bar": 39.97,
+      "flow_rate_kg_s": 32.89
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-19",
+      "downhole_temp_c": 236.51,
+      "wellhead_pressure_bar": 40.07,
+      "flow_rate_kg_s": 33.23
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-20",
+      "downhole_temp_c": 236.9,
+      "wellhead_pressure_bar": 40.12,
+      "flow_rate_kg_s": 33.4
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-21",
+      "downhole_temp_c": 236.68,
+      "wellhead_pressure_bar": 40.08,
+      "flow_rate_kg_s": 33.27
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-22",
+      "downhole_temp_c": 236.06,
+      "wellhead_pressure_bar": 39.98,
+      "flow_rate_kg_s": 32.93
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-23",
+      "downhole_temp_c": 235.55,
+      "wellhead_pressure_bar": 39.89,
+      "flow_rate_kg_s": 32.65
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-24",
+      "downhole_temp_c": 235.56,
+      "wellhead_pressure_bar": 39.89,
+      "flow_rate_kg_s": 32.63
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-25",
+      "downhole_temp_c": 236.14,
+      "wellhead_pressure_bar": 39.97,
+      "flow_rate_kg_s": 32.89
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-26",
+      "downhole_temp_c": 236.87,
+      "wellhead_pressure_bar": 40.07,
+      "flow_rate_kg_s": 33.24
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-27",
+      "downhole_temp_c": 237.25,
+      "wellhead_pressure_bar": 40.12,
+      "flow_rate_kg_s": 33.4
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-28",
+      "downhole_temp_c": 237.02,
+      "wellhead_pressure_bar": 40.08,
+      "flow_rate_kg_s": 33.26
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-29",
+      "downhole_temp_c": 236.4,
+      "wellhead_pressure_bar": 39.98,
+      "flow_rate_kg_s": 32.92
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-11-30",
+      "downhole_temp_c": 235.89,
+      "wellhead_pressure_bar": 39.89,
+      "flow_rate_kg_s": 32.64
+    },
+    {
+      "well_id": "GEO-05",
+      "date": "2026-12-01",
+      "downhole_temp_c": 235.92,
+      "wellhead_pressure_bar": 39.89,
+      "flow_rate_kg_s": 32.63
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-18",
+      "downhole_temp_c": 197.78,
+      "wellhead_pressure_bar": 65.97,
+      "flow_rate_kg_s": 40.89
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-19",
+      "downhole_temp_c": 198.51,
+      "wellhead_pressure_bar": 66.07,
+      "flow_rate_kg_s": 41.23
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-20",
+      "downhole_temp_c": 198.9,
+      "wellhead_pressure_bar": 66.12,
+      "flow_rate_kg_s": 41.4
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-21",
+      "downhole_temp_c": 198.68,
+      "wellhead_pressure_bar": 66.08,
+      "flow_rate_kg_s": 41.27
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-22",
+      "downhole_temp_c": 198.06,
+      "wellhead_pressure_bar": 65.98,
+      "flow_rate_kg_s": 40.93
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-23",
+      "downhole_temp_c": 197.55,
+      "wellhead_pressure_bar": 65.89,
+      "flow_rate_kg_s": 40.65
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-24",
+      "downhole_temp_c": 197.56,
+      "wellhead_pressure_bar": 65.89,
+      "flow_rate_kg_s": 40.63
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-25",
+      "downhole_temp_c": 198.14,
+      "wellhead_pressure_bar": 65.97,
+      "flow_rate_kg_s": 40.89
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-26",
+      "downhole_temp_c": 198.87,
+      "wellhead_pressure_bar": 66.07,
+      "flow_rate_kg_s": 41.24
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-27",
+      "downhole_temp_c": 199.25,
+      "wellhead_pressure_bar": 66.12,
+      "flow_rate_kg_s": 41.4
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-28",
+      "downhole_temp_c": 199.02,
+      "wellhead_pressure_bar": 66.08,
+      "flow_rate_kg_s": 41.26
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-29",
+      "downhole_temp_c": 198.4,
+      "wellhead_pressure_bar": 65.98,
+      "flow_rate_kg_s": 40.92
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-11-30",
+      "downhole_temp_c": 197.89,
+      "wellhead_pressure_bar": 65.89,
+      "flow_rate_kg_s": 40.64
+    },
+    {
+      "well_id": "GEO-06",
+      "date": "2026-12-01",
+      "downhole_temp_c": 197.92,
+      "wellhead_pressure_bar": 65.89,
+      "flow_rate_kg_s": 40.63
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-18",
+      "downhole_temp_c": 246.78,
+      "wellhead_pressure_bar": 43.97,
+      "flow_rate_kg_s": 41.89
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-19",
+      "downhole_temp_c": 247.51,
+      "wellhead_pressure_bar": 44.35,
+      "flow_rate_kg_s": 42.23
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-20",
+      "downhole_temp_c": 247.9,
+      "wellhead_pressure_bar": 44.68,
+      "flow_rate_kg_s": 42.4
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-21",
+      "downhole_temp_c": 247.68,
+      "wellhead_pressure_bar": 44.92,
+      "flow_rate_kg_s": 42.27
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-22",
+      "downhole_temp_c": 247.06,
+      "wellhead_pressure_bar": 45.1,
+      "flow_rate_kg_s": 41.93
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-23",
+      "downhole_temp_c": 246.55,
+      "wellhead_pressure_bar": 45.29,
+      "flow_rate_kg_s": 41.65
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-24",
+      "downhole_temp_c": 246.56,
+      "wellhead_pressure_bar": 45.57,
+      "flow_rate_kg_s": 41.63
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-25",
+      "downhole_temp_c": 247.14,
+      "wellhead_pressure_bar": 45.93,
+      "flow_rate_kg_s": 41.89
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-26",
+      "downhole_temp_c": 247.87,
+      "wellhead_pressure_bar": 46.31,
+      "flow_rate_kg_s": 42.24
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-27",
+      "downhole_temp_c": 248.25,
+      "wellhead_pressure_bar": 46.64,
+      "flow_rate_kg_s": 42.4
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-28",
+      "downhole_temp_c": 248.02,
+      "wellhead_pressure_bar": 46.88,
+      "flow_rate_kg_s": 42.26
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-29",
+      "downhole_temp_c": 247.4,
+      "wellhead_pressure_bar": 47.06,
+      "flow_rate_kg_s": 41.92
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-11-30",
+      "downhole_temp_c": 246.89,
+      "wellhead_pressure_bar": 47.25,
+      "flow_rate_kg_s": 41.64
+    },
+    {
+      "well_id": "GEO-07",
+      "date": "2026-12-01",
+      "downhole_temp_c": 246.92,
+      "wellhead_pressure_bar": 47.53,
+      "flow_rate_kg_s": 41.63
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-18",
+      "downhole_temp_c": 228.78,
+      "wellhead_pressure_bar": 37.97,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-19",
+      "downhole_temp_c": 229.51,
+      "wellhead_pressure_bar": 38.07,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-20",
+      "downhole_temp_c": 229.9,
+      "wellhead_pressure_bar": 38.12,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-21",
+      "downhole_temp_c": 229.68,
+      "wellhead_pressure_bar": 38.08,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-22",
+      "downhole_temp_c": 229.06,
+      "wellhead_pressure_bar": 37.98,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-23",
+      "downhole_temp_c": 228.55,
+      "wellhead_pressure_bar": 37.89,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-24",
+      "downhole_temp_c": 228.56,
+      "wellhead_pressure_bar": 37.89,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-25",
+      "downhole_temp_c": 229.14,
+      "wellhead_pressure_bar": 37.97,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-26",
+      "downhole_temp_c": 229.87,
+      "wellhead_pressure_bar": 38.07,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-27",
+      "downhole_temp_c": 230.25,
+      "wellhead_pressure_bar": 38.12,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-28",
+      "downhole_temp_c": 230.02,
+      "wellhead_pressure_bar": 38.08,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-29",
+      "downhole_temp_c": 229.4,
+      "wellhead_pressure_bar": 37.98,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-11-30",
+      "downhole_temp_c": 228.89,
+      "wellhead_pressure_bar": 37.89,
+      "flow_rate_kg_s": 0.0
+    },
+    {
+      "well_id": "GEO-11",
+      "date": "2026-12-01",
+      "downhole_temp_c": 228.92,
+      "wellhead_pressure_bar": 37.89,
+      "flow_rate_kg_s": 0.0
+    }
+  ]
+}

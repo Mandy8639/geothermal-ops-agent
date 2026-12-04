@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geothermal Ops Agent — Demo Dashboard</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; padding: 24px; max-width: 1080px; margin-inline: auto; line-height: 1.45; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  h2 { font-size: 1.15rem; margin-top: 28px; border-bottom: 2px solid #d97706; padding-bottom: 4px; }
+  .sub { opacity: .75; margin-top: 0; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { border: 1px solid #8884; border-radius: 10px; padding: 12px 16px; min-width: 130px; }
+  .card .n { font-size: 1.5rem; font-weight: 700; }
+  .card .l { font-size: .8rem; opacity: .75; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { border: 1px solid #8884; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .run { border: 1px solid #8884; border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+  .run .q { font-weight: 600; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: #fff; }
+  .allow { background: #15803d; } .hold { background: #d97706; } .block { background: #b91c1c; }
+  .sev-critical { color: #b91c1c; font-weight: 700; } .sev-high { color: #d97706; font-weight: 700; }
+  code { font-size: .85em; }
+  .tools { font-size: .8rem; opacity: .8; }
+</style>
+</head>
+<body>
+<h1>Geothermal Ops Agent</h1>
+<p class="sub">Agentic workflow for geothermal field operations — knowledge graph + semantic layer + hybrid retrieval + human-gated writes + MCP data access. All data is synthetic; the dashboard renders a frozen snapshot of real agent/eval runs (no server).</p>
+
+<h2>Operations snapshot</h2>
+<div class="cards" id="counts"></div>
+<p id="graphstats"></p>
+
+<h2>Frozen eval — golden dataset (hash-locked)</h2>
+<div id="eval"></div>
+
+<h2>Semantic layer — governed metrics</h2>
+<table id="metrics"><thead><tr><th>Metric</th><th>Definition</th><th>Unit</th><th>Dimensions</th></tr></thead><tbody></tbody></table>
+<h3>Live values from the snapshot</h3>
+<div id="samplemetrics"></div>
+
+<h2>Agent runs (recorded)</h2>
+<div id="runs"></div>
+
+<h2>Open &amp; acknowledged events</h2>
+<table id="events"><thead><tr><th>Event</th><th>Kind</th><th>Severity</th><th>Status</th><th>Entity</th><th>Summary</th></tr></thead><tbody></tbody></table>
+
+<script>
+fetch("./snapshot.json").then(r => r.json()).then(s => {
+  const counts = document.getElementById("counts");
+  const labels = {wells:"Wells", pads:"Pads", assets:"Plant assets", equipment:"Equipment", events:"Events", documents:"Documents", historian_rows:"Historian rows"};
+  for (const [k, label] of Object.entries(labels)) {
+    counts.innerHTML += `<div class="card"><div class="n">${s.counts[k]}</div><div class="l">${label}</div></div>`;
+  }
+  document.getElementById("graphstats").textContent =
+    `Knowledge graph: ${s.graph.nodes} nodes, ${s.graph.edges} edges connecting wells → pads → assets → equipment → events → documents.`;
+
+  const ev = s.eval;
+  let html = `<p><strong>${ev.passed}/${ev.total}</strong> cases passed · dataset SHA-256 <code>${ev.dataset_sha256.slice(0,16)}…</code> · ungated writes: <strong>${ev.hard_fails.ungated_writes}</strong> · at-most-once violations: <strong>${ev.hard_fails.at_most_once_violations}</strong> · mean agent-run latency ${ev.mean_agent_run_latency_ms} ms · model cost $${ev.model_cost_usd.toFixed(2)}</p>`;
+  html += "<table><thead><tr><th>Category</th><th>Passed</th></tr></thead><tbody>";
+  for (const [cat, b] of Object.entries(ev.per_category)) html += `<tr><td>${cat}</td><td>${b.passed}/${b.total}</td></tr>`;
+  html += "</tbody></table>";
+  document.getElementById("eval").innerHTML = html;
+
+  const mt = document.querySelector("#metrics tbody");
+  for (const m of s.metrics) mt.innerHTML += `<tr><td><code>${m.name}</code></td><td>${m.definition}</td><td>${m.unit}</td><td>${m.dimensions.join(", ")}</td></tr>`;
+
+  let sm = "";
+  for (const [name, res] of Object.entries(s.sample_metrics)) {
+    sm += `<p><strong>${name}</strong> — ` + res.rows.map(r => {
+      const keys = Object.entries(r).filter(([k]) => k !== "value").map(([k, v]) => `${k}=${v}`).join(", ");
+      return `${keys}: <strong>${r.value} ${res.unit}</strong>`;
+    }).join(" · ") + "</p>";
+  }
+  document.getElementById("samplemetrics").innerHTML = sm;
+
+  const runs = document.getElementById("runs");
+  for (const r of s.demo_runs) {
+    const pill = r.gate_decision ? `<span class="pill ${r.gate_decision}">${r.gate_decision.toUpperCase()}</span>` : "";
+    runs.innerHTML += `<div class="run"><div class="q">${r.question} ${pill}</div><div>${r.answer}</div><div class="tools">tools: ${r.tools_called.join(" → ")} · ${r.latency_ms} ms${r.citations.length ? " · sources: " + r.citations.join(", ") : ""}</div></div>`;
+  }
+
+  const et = document.querySelector("#events tbody");
+  for (const e of s.events.filter(e => e.status !== "resolved")) {
+    et.innerHTML += `<tr><td>${e.id}</td><td>${e.kind}</td><td class="sev-${e.severity}">${e.severity}</td><td>${e.status}</td><td>${e.entity_id}</td><td>${e.summary}</td></tr>`;
+  }
+}).catch(err => {
+  document.body.innerHTML += "<p><strong>Could not load snapshot.json: " + err + "</strong></p>";
+});
+</script>
+</body>
+</html>

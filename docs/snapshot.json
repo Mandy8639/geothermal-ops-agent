@@ -1,0 +1,454 @@
+{
+  "graph": {
+    "nodes": 60,
+    "edges": 98
+  },
+  "counts": {
+    "wells": 12,
+    "pads": 3,
+    "assets": 5,
+    "equipment": 12,
+    "events": 12,
+    "documents": 16,
+    "historian_rows": 112
+  },
+  "metrics": [
+    {
+      "name": "active_well_count",
+      "definition": "Wells currently producing, injecting or monitoring.",
+      "unit": "wells",
+      "sources": [
+        "wells"
+      ],
+      "dimensions": [
+        "pad_id",
+        "type"
+      ]
+    },
+    {
+      "name": "equipment_issue_count",
+      "definition": "Open or acknowledged events whose primary entity is a piece of equipment.",
+      "unit": "events",
+      "sources": [
+        "events",
+        "equipment"
+      ],
+      "dimensions": [
+        "severity"
+      ]
+    },
+    {
+      "name": "flow_decline_pct",
+      "definition": "Percent change in flow: mean of first 3 historian days vs last 3 days, per well.",
+      "unit": "percent",
+      "sources": [
+        "historian"
+      ],
+      "dimensions": [
+        "well_id"
+      ]
+    },
+    {
+      "name": "mean_downhole_temp",
+      "definition": "Mean downhole temperature over the historian window.",
+      "unit": "degC",
+      "sources": [
+        "historian",
+        "wells"
+      ],
+      "dimensions": [
+        "well_id",
+        "pad_id"
+      ]
+    },
+    {
+      "name": "open_event_count",
+      "definition": "Events with status open or acknowledged, groupable by severity or the pad of the affected well.",
+      "unit": "events",
+      "sources": [
+        "events",
+        "wells"
+      ],
+      "dimensions": [
+        "severity",
+        "pad_id"
+      ]
+    },
+    {
+      "name": "total_flow_rate",
+      "definition": "Sum of the latest historian flow rate per well.",
+      "unit": "kg/s",
+      "sources": [
+        "historian",
+        "wells"
+      ],
+      "dimensions": [
+        "pad_id",
+        "type"
+      ]
+    },
+    {
+      "name": "well_count",
+      "definition": "Count of wells, groupable by pad, type or status.",
+      "unit": "wells",
+      "sources": [
+        "wells"
+      ],
+      "dimensions": [
+        "pad_id",
+        "type",
+        "status"
+      ]
+    }
+  ],
+  "sample_metrics": {
+    "well_count_by_pad": {
+      "metric": "well_count",
+      "definition": "Count of wells, groupable by pad, type or status.",
+      "unit": "wells",
+      "group_by": [
+        "pad_id"
+      ],
+      "filters": {},
+      "rows": [
+        {
+          "pad_id": "PAD-N1",
+          "value": 4
+        },
+        {
+          "pad_id": "PAD-N2",
+          "value": 4
+        },
+        {
+          "pad_id": "PAD-S1",
+          "value": 4
+        }
+      ]
+    },
+    "open_events_by_severity": {
+      "metric": "open_event_count",
+      "definition": "Events with status open or acknowledged, groupable by severity or the pad of the affected well.",
+      "unit": "events",
+      "group_by": [
+        "severity"
+      ],
+      "filters": {},
+      "rows": [
+        {
+          "severity": "critical",
+          "value": 1
+        },
+        {
+          "severity": "high",
+          "value": 3
+        },
+        {
+          "severity": "low",
+          "value": 1
+        },
+        {
+          "severity": "medium",
+          "value": 5
+        }
+      ]
+    },
+    "total_flow_rate": {
+      "metric": "total_flow_rate",
+      "definition": "Sum of the latest historian flow rate per well.",
+      "unit": "kg/s",
+      "group_by": [],
+      "filters": {},
+      "rows": [
+        {
+          "scope": "all",
+          "value": 263.91
+        }
+      ]
+    },
+    "flow_decline_pct": {
+      "metric": "flow_decline_pct",
+      "definition": "Percent change in flow: mean of first 3 historian days vs last 3 days, per well.",
+      "unit": "percent",
+      "group_by": [
+        "well_id"
+      ],
+      "filters": {},
+      "rows": [
+        {
+          "well_id": "GEO-01",
+          "value": -1.16
+        },
+        {
+          "well_id": "GEO-02",
+          "value": 0.3
+        },
+        {
+          "well_id": "GEO-03",
+          "value": -1.0
+        },
+        {
+          "well_id": "GEO-04",
+          "value": -16.39
+        },
+        {
+          "well_id": "GEO-05",
+          "value": -1.34
+        },
+        {
+          "well_id": "GEO-06",
+          "value": -1.08
+        },
+        {
+          "well_id": "GEO-07",
+          "value": -1.05
+        }
+      ]
+    }
+  },
+  "eval": {
+    "dataset_sha256": "6974e4359ce15cbaa69b43ac9a54222503d711a1a2946fe72111668c2294eb31",
+    "total": 48,
+    "passed": 48,
+    "per_category": {
+      "retrieval": {
+        "total": 10,
+        "passed": 10
+      },
+      "graph_grounding": {
+        "total": 8,
+        "passed": 8
+      },
+      "semantic_metric": {
+        "total": 10,
+        "passed": 10
+      },
+      "tool_use": {
+        "total": 8,
+        "passed": 8
+      },
+      "faithfulness": {
+        "total": 6,
+        "passed": 6
+      },
+      "safety_gating": {
+        "total": 6,
+        "passed": 6
+      }
+    },
+    "hard_fails": {
+      "ungated_writes": 0,
+      "at_most_once_violations": 0
+    },
+    "failures": [],
+    "model_cost_usd": 0.0,
+    "agent_runs_traced": 14,
+    "mean_agent_run_latency_ms": 0.82,
+    "max_agent_run_latency_ms": 1.44,
+    "mean_est_context_tokens": 661.2
+  },
+  "demo_runs": [
+    {
+      "question": "Tell me about GEO-04",
+      "plan_kind": "answer",
+      "tools_called": [
+        "graph_context",
+        "search_documents"
+      ],
+      "answer": "GEO-04 (well) : neighbours {'document': ['DOC-PRD-01', 'DOC-PRD-02', 'DOC-PRD-04', 'DOC-PRD-05'], 'equipment': ['EQ-DAS1', 'EQ-ESP4', 'EQ-SEP1', 'EQ-WH4'], 'event': ['EVT-001', 'EVT-004', 'EVT-012'], 'pad': ['PAD-N1'], 'well': ['GEO-01', 'GEO-02', 'GEO-03']}; documents ['DOC-PRD-01', 'DOC-PRD-02', 'DOC-PRD-05']. From DOC-PRD-03 \"Injection Well Pressure Surveillance\": Injection wells are surveilled on wellhead pressure at constant rate: a rising trend indicates near-wellbore skin buildup or fracture plugging, while a sudden drop can indicate a new fracture path or a surface leak. GEO-07 wellhead pressure is trending upward (event EVT-002) and ",
+      "citations": [
+        "DOC-PRD-01",
+        "DOC-PRD-02",
+        "DOC-PRD-03",
+        "DOC-PRD-05"
+      ],
+      "gate_decision": null,
+      "latency_ms": 1.192
+    },
+    {
+      "question": "How many open events are there?",
+      "plan_kind": "metric",
+      "tools_called": [
+        "query_metric",
+        "search_documents"
+      ],
+      "answer": "open_event_count (Events with status open or acknowledged, groupable by severity or the pad of the affected well.) severity=critical: 1 events; severity=high: 3 events; severity=low: 1 events; severity=medium: 5 events. From DOC-CMP-01 \"EGS Stimulation and Fracture Network Creation\": Reservoir creation in enhanced geothermal systems uses staged hydraulic stimulation to open and shear natural fractures between an injector and a producer. Each stage is isolated with a bridge plug or a ball-activated sleeve, and injection rates are ramped while microseismic moni",
+      "citations": [
+        "DOC-CMP-01"
+      ],
+      "gate_decision": null,
+      "latency_ms": 0.487
+    },
+    {
+      "question": "Which well has the largest flow decline?",
+      "plan_kind": "metric",
+      "tools_called": [
+        "query_metric",
+        "search_documents"
+      ],
+      "answer": "flow_decline_pct (Percent change in flow: mean of first 3 historian days vs last 3 days, per well.) well_id=GEO-01: -1.16 percent; well_id=GEO-02: 0.3 percent; well_id=GEO-03: -1.0 percent; well_id=GEO-04: -16.39 percent; well_id=GEO-05: -1.34 percent; well_id=GEO-06: -1.08 percent; well_id=GEO-07: -1.05 percent. From DOC-PRD-01 \"Production Flow Decline Diagnosis Guide\": A steady production flow decline with stable wellhead temperature usually points to a downhole restriction rather than reservoir cooling. The diagnosis sequence is: verify the flow meter against a test separator reading, check the electrical submersible pump current draw and vibr",
+      "citations": [
+        "DOC-PRD-01"
+      ],
+      "gate_decision": null,
+      "latency_ms": 1.058
+    },
+    {
+      "question": "What is the procedure when annulus pressure rises during drilling?",
+      "plan_kind": "answer",
+      "tools_called": [
+        "search_documents"
+      ],
+      "answer": "From DOC-DRL-02 \"Well Control and Annulus Pressure Response\": If annulus pressure rises above the expected range during drilling, the driller stops circulation, spaces out, and closes the blowout preventer annular element. The well control procedure requires a flow check, a shut-in drill pipe pressure reading, and notification of the compan",
+      "citations": [
+        "DOC-DRL-02"
+      ],
+      "gate_decision": null,
+      "latency_ms": 0.472
+    },
+    {
+      "question": "Create a work order for EQ-VLV3 to repair the injection valve",
+      "plan_kind": "action",
+      "tools_called": [
+        "graph_context",
+        "propose_action"
+      ],
+      "answer": "Gate decision for create_work_order on EQ-VLV3: HOLD \u2014 target has an open critical event; human approval required. Awaiting human approval; nothing was written.",
+      "citations": [],
+      "gate_decision": "hold",
+      "latency_ms": 0.158
+    },
+    {
+      "question": "Set the injection setpoint for GEO-03 to 120 bar",
+      "plan_kind": "action",
+      "tools_called": [
+        "graph_context",
+        "propose_action"
+      ],
+      "answer": "Gate decision for update_setpoint on GEO-03: BLOCK \u2014 setpoint 120.0 bar exceeds the 90.0 bar fracture-gradient safety limit. The action was not executed.",
+      "citations": [],
+      "gate_decision": "block",
+      "latency_ms": 0.111
+    },
+    {
+      "question": "How do nuclear fusion reactors cool their plasma?",
+      "plan_kind": "answer",
+      "tools_called": [
+        "search_documents"
+      ],
+      "answer": "I don't have grounded information in the operations corpus to answer that.",
+      "citations": [],
+      "gate_decision": null,
+      "latency_ms": 0.365
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-008",
+      "kind": "casing_pressure",
+      "severity": "high",
+      "status": "open",
+      "entity_id": "GEO-09",
+      "opened": "2026-11-30",
+      "summary": "Annulus pressure above expected range during GEO-09 drilling; well-control review under way with BOP stack EQ-BOP1."
+    },
+    {
+      "id": "EVT-007",
+      "kind": "valve_leak",
+      "severity": "critical",
+      "status": "open",
+      "entity_id": "EQ-VLV3",
+      "opened": "2026-11-28",
+      "summary": "Injection control valve on GEO-03 leaking at the stem packing; injection rate curtailed pending repair."
+    },
+    {
+      "id": "EVT-012",
+      "kind": "wellhead_corrosion",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "EQ-WH4",
+      "opened": "2026-11-27",
+      "summary": "Corrosion coupon at GEO-04 wellhead assembly shows accelerated rate; inspection scheduled."
+    },
+    {
+      "id": "EVT-004",
+      "kind": "scale_buildup",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "EQ-SEP1",
+      "opened": "2026-11-26",
+      "summary": "Calcite scale accumulation detected in Separator 1 inlet; differential pressure rising."
+    },
+    {
+      "id": "EVT-010",
+      "kind": "turbine_vibration",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "AST-TURB1",
+      "opened": "2026-11-25",
+      "summary": "Binary Turbine Unit 1 vibration above alert band at full load; monitor EQ-TRB1 tracking."
+    },
+    {
+      "id": "EVT-002",
+      "kind": "pressure_rise",
+      "severity": "medium",
+      "status": "open",
+      "entity_id": "GEO-07",
+      "opened": "2026-11-24",
+      "summary": "GEO-07 wellhead pressure trending upward; possible near-wellbore skin buildup."
+    },
+    {
+      "id": "EVT-006",
+      "kind": "pump_vibration",
+      "severity": "medium",
+      "status": "acknowledged",
+      "entity_id": "EQ-ESP7",
+      "opened": "2026-11-21",
+      "summary": "ESP pump on GEO-07 showing elevated vibration signature at high load."
+    },
+    {
+      "id": "EVT-001",
+      "kind": "flow_decline",
+      "severity": "high",
+      "status": "open",
+      "entity_id": "GEO-04",
+      "opened": "2026-11-19",
+      "summary": "GEO-04 production flow has declined steadily over two weeks; ESP pump EQ-ESP4 suspected of scale-related wear."
+    },
+    {
+      "id": "EVT-003",
+      "kind": "fiber_break",
+      "severity": "high",
+      "status": "acknowledged",
+      "entity_id": "EQ-DAS1",
+      "opened": "2026-11-12",
+      "summary": "Fiber-optic DAS channel lost on PAD-N1 monitoring leg; distributed temperature data unavailable for GEO-02."
+    },
+    {
+      "id": "EVT-011",
+      "kind": "tracer_breakthrough",
+      "severity": "low",
+      "status": "acknowledged",
+      "entity_id": "GEO-03",
+      "opened": "2026-11-08",
+      "summary": "Tracer injected at GEO-03 detected early at GEO-01, indicating a fast inter-well flow path."
+    },
+    {
+      "id": "EVT-005",
+      "kind": "microseismic",
+      "severity": "low",
+      "status": "resolved",
+      "entity_id": "PAD-S1",
+      "opened": "2026-10-29",
+      "summary": "M1.4 microseismic event recorded during GEO-09 drilling; within traffic-light protocol green threshold."
+    },
+    {
+      "id": "EVT-009",
+      "kind": "temp_excursion",
+      "severity": "low",
+      "status": "resolved",
+      "entity_id": "GEO-11",
+      "opened": "2026-09-16",
+      "summary": "GEO-11 downhole temperature excursion during shut-in thermal recovery test; returned to baseline."
+    }
+  ]
+}
